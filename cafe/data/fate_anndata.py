@@ -2059,7 +2059,6 @@ class FateAnnData(ad.AnnData):
         # clear log in cafe_dict
         pass
 
-    # TODO: fix: launch_cellxgene_cafe is not working, need to check the conda env and cellxgene-cafe plugin
     def launch_cellxgene(
         self,
         tmp_filename=None,
@@ -2070,6 +2069,8 @@ class FateAnnData(ad.AnnData):
         open_browser=True,
         keep_file=False,
         extra_args=None,
+        wait=True,
+        startup_timeout=120.0,
     ):
         """Launch cellxgene to visualize the FateAnnData object.
 
@@ -2077,7 +2078,8 @@ class FateAnnData(ad.AnnData):
         for interactive visualization. It can use native cellxgene or the cafe-cellxgene plugin.
 
         Args:
-            tmp_filename (str, optional): Path for the temporary h5ad file. Defaults to "current_dir/.tmp.h5ad".
+            tmp_filename (str, optional): New snapshot path; defaults to a unique system temporary file.
+                Existing explicit paths are never overwritten.
             trajectory (bool, optional): Backward-compatible alias for use_cellxgene_cafe.
             port (int, optional): Port to run the cellxgene server on. Defaults to 5005.
             conda_env (str | None, optional): Conda environment used by `conda run`. Defaults to "cafe".
@@ -2085,34 +2087,52 @@ class FateAnnData(ad.AnnData):
             open_browser (bool, optional): Open browser after the server starts.
             keep_file (bool, optional): Keep the temporary h5ad file after the process exits.
             extra_args (list[str], optional): Extra arguments passed to the launcher.
+            wait (bool, optional): Block until server exit by default. False returns a process after HTTP startup;
+                use process.terminate() and process.wait() to stop it. On POSIX its launcher children are also stopped.
+            startup_timeout (float, optional): Maximum startup time in seconds. Defaults to 120.
+
+        Returns:
+            subprocess.Popen: Server process. Background snapshots are cleaned after process exit unless keep_file=True.
+                Export browser-side results before stopping; they are not written back to this object.
         """
-        import os
+        import tempfile
         from pathlib import Path
 
         from cafe.util import launch as launch_util
 
         if tmp_filename is None:
-            tmp_filename = f"{os.getcwd()}/.tmp.h5ad"
-        tmp_filename = Path(tmp_filename)
+            with tempfile.NamedTemporaryFile(prefix="cafe-cellxgene-", suffix=".h5ad", delete=False) as snapshot:
+                tmp_filename = Path(snapshot.name)
+        else:
+            tmp_filename = Path(tmp_filename).expanduser().resolve()
+            with tmp_filename.open("xb"):
+                pass  # Reserve this new file, never truncate an existing dataset.
         if use_cellxgene_cafe is None:
             use_cellxgene_cafe = bool(trajectory)
 
-        self.write_h5ad(tmp_filename)
-        logger.debug(f"write h5ad to {tmp_filename}")
-
         try:
-            return launch_util.launch_cellxgene(
+            # Serialization can change wrapper internals; isolate it from the notebook object.
+            self.copy().write_h5ad(tmp_filename)
+            process = launch_util.launch_cellxgene(
                 tmp_filename,
                 port=port,
                 use_cellxgene_cafe=use_cellxgene_cafe,
                 conda_env=conda_env,
                 open_browser=open_browser,
                 extra_args=extra_args,
+                wait=wait,
+                startup_timeout=startup_timeout,
             )
-        finally:
-            if not keep_file and tmp_filename.exists():
-                logger.debug(f"remove {tmp_filename}")
-                os.remove(tmp_filename)
+        except BaseException:
+            if not keep_file:
+                tmp_filename.unlink(missing_ok=True)
+            raise
+        if not keep_file:
+            if wait:
+                tmp_filename.unlink(missing_ok=True)
+            else:
+                launch_util._cleanup_after_exit(process, tmp_filename)
+        return process
 
     def print_trajectory_data(self):
         from ..util.print_dict import print_dict

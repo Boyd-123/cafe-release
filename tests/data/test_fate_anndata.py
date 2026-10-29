@@ -125,7 +125,10 @@ class TestFateAnnData:
             with open(filename, "w", encoding="utf-8") as handle:
                 handle.write("fake")
 
-        monkeypatch.setattr(self.fadata, "write_h5ad", fake_write_h5ad)
+        # Launch serializes an isolated snapshot rather than the live notebook object.
+        snapshot = self.fadata.copy()
+        monkeypatch.setattr(snapshot, "write_h5ad", fake_write_h5ad)
+        monkeypatch.setattr(self.fadata, "copy", lambda: snapshot)
         monkeypatch.setattr("cafe.util.launch.launch_cellxgene", fake_launch_cellxgene)
 
         result = self.fadata.launch_cellxgene(

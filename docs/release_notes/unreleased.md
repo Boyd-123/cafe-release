@@ -2,6 +2,7 @@
 
 **Added**
 
+- Notebook cellxgene launch with `wait=False`, bounded HTTP readiness, safe temporary snapshots, and process-based shutdown.
 - Waddington-OT and moscot adapters with separate conda environments, cell-aligned transport maps, and a dyngen comparison notebook.
 - The `timezone` strategy: Waterfall-style per-source-cell aggregation, cross-time cell-type milestones, and time-based cell progressions.
 - `plot_sankey()` for visualizing raw temporal transport mass.
