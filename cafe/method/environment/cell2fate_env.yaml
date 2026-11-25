@@ -1,0 +1,18 @@
+name: cell2fate_env
+channels:
+  - defaults
+dependencies:
+  - python=3.9
+  - pip
+  - pip:
+      - --find-links https://storage.googleapis.com/jax-releases/jax_releases.html
+      - cell2fate @ https://github.com/BayraktarLab/cell2fate/archive/c03d1ca0bb963f550001c6070d4986a61ec8456a.zip
+      - chex==0.1.7
+      - flax==0.7.4
+      - numpyro==0.12.1
+      - optax==0.2.1
+      - orbax-checkpoint==0.4.4
+      - pyro-ppl==1.8.6
+      - pytorch-lightning==1.5.10.post0
+      - tensorstore==0.1.45
+      - torchmetrics==1.5.2

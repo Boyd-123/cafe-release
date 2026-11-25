@@ -16,6 +16,7 @@
 ::: cafe.method.function.cf_palantir.palantir
 ::: cafe.method.function.cf_scvelo.scvelo
 ::: cafe.method.function.cf_dynamo.dynamo
+::: cafe.method.function.cf_cell2fate.cell2fate
 ::: cafe.method.function.cf_velovi.velovi
 ::: cafe.method.function.cf_veloae.veloae
 ::: cafe.method.function.cf_unitvelo.unitvelo

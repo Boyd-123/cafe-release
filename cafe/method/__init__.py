@@ -12,6 +12,7 @@ from .method_util import scan_method
 cf_comp1 = FateMethod("comp1")
 cf_scvelo = FateMethod("scvelo")
 cf_dynamo = FateMethod("dynamo")
+cf_cell2fate = FateMethod("cell2fate")
 
 __all__ = [
     "Definition",
@@ -23,6 +24,7 @@ __all__ = [
     "scan_method",
     "cf_comp1",
     "cf_scvelo",
+    "cf_cell2fate",
 ]
 
 
