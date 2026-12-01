@@ -1,9 +1,9 @@
 ![Cafe Framework](./docs/img/logo_legend.png)
 
-[![test](https://github.com/HuangDDU/CellFateExplorer/actions/workflows/test.yml/badge.svg)](https://github.com/HuangDDU/CellFateExplorer/actions/workflows/test.yml)
+[![test](https://github.com/cafe-release/cafe-release/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/cafe-release/cafe-release/actions/workflows/test.yml)
 [![document](https://readthedocs.org/projects/cellfateexplorer/badge/?version=latest)](https://cellfateexplorer.readthedocs.io/en/latest/)
 [![PyPI](https://img.shields.io/pypi/v/cafe-release.svg)](https://pypi.org/project/cafe-release)
-[![License](https://img.shields.io/github/license/HuangDDU/CellFateExplorer)](https://github.com/HuangDDU/CellFateExplorer/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/cafe-release/cafe-release)](LICENSE)
 
 
 # Cafe: An integrated platform for exploring cell fate
