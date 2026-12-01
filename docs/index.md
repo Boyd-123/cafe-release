@@ -2,10 +2,10 @@
 
 ![Cafe Framework](img/logo_legend.png)
 
-[![test](https://github.com/HuangDDU/CellFateExplorer/actions/workflows/test.yml/badge.svg)](https://github.com/HuangDDU/CellFateExplorer/actions/workflows/test.yml)
+[![test](https://github.com/cafe-release/cafe-release/actions/workflows/test.yml/badge.svg)](https://github.com/cafe-release/cafe-release/actions/workflows/test.yml)
 [![document](https://readthedocs.org/projects/cellfateexplorer/badge/?version=latest)](https://cellfateexplorer.readthedocs.io/en/latest/)
 [![PyPI](https://img.shields.io/pypi/v/cafe-release.svg)](https://pypi.org/project/cafe-release)
-[![License](https://img.shields.io/github/license/HuangDDU/CellFateExplorer)](https://github.com/HuangDDU/CellFateExplorer/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/cafe-release/cafe-release)](https://github.com/cafe-release/cafe-release/blob/main/LICENSE)
 
 **Cafe (Cellular Fate Explorer)** is a modular framework to study cellular dynamics based on single-cell RNA-seq data. It provides an integrated platform for *inferring*, *visualizing* and *benchmarking* cell fate trajectories.
 
